@@ -35,4 +35,4 @@ No additional libraries are required.
 
    Deployment
 
-Vercel URL: To be added after deployment.
+Vercel URL:(https://duedesk-pearl.vercel.app)
