@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DueDesk helps students organize assignments and track deadlines.">
+  <title>DueDesk | Student Assignment Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">D</span> DueDesk</a>
+      <nav aria-label="Main navigation">
+        <a href="#overview">Overview</a><a href="#planner">Planner</a><a href="#assignments">Assignments</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="overview" aria-labelledby="overview-title">
+      <div class="hero">
+        <div><p class="eyebrow">YOUR STUDY WORKSPACE</p><h1 id="overview-title">Make room for<br>what matters.</h1><p class="intro">Keep course deadlines in one place, know what needs attention, and see how far you have come.</p><a class="button hero-button" href="#planner">+ Plan an assignment</a></div>
+        <div class="hero-progress"><p class="eyebrow">YOUR PROGRESS</p><strong id="progress-percent">0%</strong><progress id="progress-bar" value="0" max="100" aria-label="Assignment completion"></progress><p id="progress-text">0 of 0 assignments complete</p></div>
+      </div>
+      <div class="metrics" aria-label="Assignment statistics" aria-live="polite">
+        <article class="metric"><span>All assignments</span><strong id="total-count">0</strong><small>Everything on your list</small></article>
+        <article class="metric"><span>Completed</span><strong id="done-count">0</strong><small>Work you have finished</small></article>
+        <article class="metric urgent"><span>Needs attention</span><strong id="urgent-count">0</strong><small>Overdue or due in 3 days</small></article>
+      </div>
+    </section>
+    <section id="planner" aria-labelledby="planner-title" class="panel">
+      <div class="section-heading"><div><p class="eyebrow">01 / PLAN</p><h2 id="planner-title">Add an assignment</h2><p>Set a deadline and a priority to stay on track.</p></div><span class="section-tag">PERSONAL PLANNER</span></div>
+      <form id="task-form" novalidate>
+        <div class="form-grid">
+          <label>Assignment title<input id="task-title" name="title" required maxlength="100" placeholder="e.g. Chemistry problem set"></label>
+          <label>Course<input id="task-course" name="course" required maxlength="60" placeholder="e.g. General Chemistry"></label>
+          <label>Due date<input id="task-due" name="due" type="date" required min="1900-01-01" max="9999-12-31"></label>
+          <label>Priority<select id="task-priority" name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label>
+        </div>
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <div class="form-actions"><button id="submit-task" class="button" type="submit">Add assignment</button><button id="cancel-edit" class="button secondary" type="button" hidden>Cancel edit</button></div>
+      </form>
+    </section>
+    <section id="assignments" aria-labelledby="list-title" class="panel">
+      <div class="section-heading"><div><p class="eyebrow">02 / REVIEW</p><h2 id="list-title">Your assignments</h2><p>Find your next task, update it, or mark it complete.</p></div><span id="list-count" class="section-tag">0 shown</span></div>
+      <div class="toolbar">
+        <label>Search<input id="search" type="search" placeholder="Title or course"></label>
+        <label>Status<select id="status-filter"><option value="all">All assignments</option><option value="pending">Pending</option><option value="done">Completed</option><option value="urgent">Needs attention</option></select></label>
+        <label>Sort by<select id="sort-order"><option value="due">Earliest deadline</option><option value="priority">Highest priority</option></select></label>
+      </div>
+      <div id="task-list" class="task-list"></div>
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+    <p id="storage-warning" class="storage-warning" role="alert" hidden></p>
+  </main>
+  <footer class="shell footer"><span>DueDesk · A student assignment planner</span><span>Tasks stay in this browser. No account required.</span></footer>
+</body>
+</html>
